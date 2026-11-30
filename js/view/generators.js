@@ -63,13 +63,13 @@ function generateItem(item) {
 }
 
 // Форма добавления товара: submit (Добавить)
-function generateFormAddItem() {
+function generateFormAddItem(errorText = '') {
   const elForm = document.createElement('form')
   elForm.classList.add('add-form', 'add-form--item')
   elForm.innerHTML = `
     <input type="text" name="title" class="add-form__input" placeholder="Название товара" required />
     <button type="submit" class="add-form__button add-form__button--secondary">Добавить</button>
-    <p class="form-error"></p>
+    <p class="form-error">${errorText}</p>
   `
   elForm.addEventListener('submit', onSubmitFormAddItem)
 

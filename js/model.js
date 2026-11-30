@@ -165,6 +165,7 @@ function addItemToCategory(categoryId, title) {
 
   const validTitle = getValidTitle(title)
   if (!validTitle) return ERROR_TITLE_LENGTH
+  //  category.error = ERROR_TITLE_LENGTH
 
   const newItem = {
     id: generateRandomId(),
