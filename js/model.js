@@ -143,7 +143,7 @@ function deleteCategoryById(categoryId) {
 //--- Items ---//
 
 // Возвращает оригинал товара — только для изменений внутри модели
-function findItemById(categoryId, itemId) {
+function findItemByIdFromCategoryId(categoryId, itemId) {
   const category = findCategoryById(categoryId)
   if (!category) return null
 
@@ -151,8 +151,8 @@ function findItemById(categoryId, itemId) {
 }
 
 // Возвращает копию товара — для отдачи наружу
-function getItemById(categoryId, itemId) {
-  const item = findItemById(categoryId, itemId)
+function getItemByIdFromCategoryId(categoryId, itemId) {
+  const item = findItemByIdFromCategoryId(categoryId, itemId)
   if (!item) return null
 
   return structuredClone(item)
@@ -182,8 +182,8 @@ function addItemToCategory(categoryId, title) {
 }
 
 // Включает режим редактирования товара
-function openEditingItemTitleById(categoryId, itemId) {
-  const item = findItemById(categoryId, itemId)
+function openEditingItemTitleByIdFromCategoryId(categoryId, itemId) {
+  const item = findItemByIdFromCategoryId(categoryId, itemId)
   if (!item) return
 
   item.isEditing = true
@@ -191,8 +191,8 @@ function openEditingItemTitleById(categoryId, itemId) {
 }
 
 // Сохраняет название; при ошибке форма остаётся открытой, текст ошибки в item.error
-function saveEditingItemTitleById(categoryId, itemId, itemTitle) {
-  const item = findItemById(categoryId, itemId)
+function saveEditingItemTitleByIdFromCategoryId(categoryId, itemId, itemTitle) {
+  const item = findItemByIdFromCategoryId(categoryId, itemId)
   if (!item) return
 
   const validTitle = getValidTitle(itemTitle)
@@ -200,29 +200,29 @@ function saveEditingItemTitleById(categoryId, itemId, itemTitle) {
     item.error = ERROR_TITLE_LENGTH
     item.isEditing = true
   } else {
-    editItemTitleById(categoryId, itemId, validTitle)
+    editItemTitleByIdFromCategoryId(categoryId, itemId, validTitle)
     item.error = ''
     item.isEditing = false
   }
 }
 
 // Выключает режим редактирования товара без сохранения
-function cancelEditingItemTitleById(categoryId, itemId) {
-  const item = findItemById(categoryId, itemId)
+function cancelEditingItemTitleByIdFromCategoryId(categoryId, itemId) {
+  const item = findItemByIdFromCategoryId(categoryId, itemId)
   if (!item) return
 
   item.isEditing = false
   item.error = ''
 }
 
-function editItemTitleById(categoryId, itemId, newTitle) {
-  const item = findItemById(categoryId, itemId)
+function editItemTitleByIdFromCategoryId(categoryId, itemId, newTitle) {
+  const item = findItemByIdFromCategoryId(categoryId, itemId)
   if (!item) return null
 
   item.title = newTitle
 }
 
-function deleteItemById(categoryId, itemId) {
+function deleteItemByIdFromCategoryId(categoryId, itemId) {
   const category = findCategoryById(categoryId)
   if (!category) return
 
@@ -256,10 +256,10 @@ export {
   saveEditingCategoryTitleById,
   cancelEditingCategoryTitleById,
   deleteCategoryById,
-  getItemById,
+  getItemByIdFromCategoryId,
   addItemToCategory,
-  openEditingItemTitleById,
-  saveEditingItemTitleById,
-  cancelEditingItemTitleById,
-  deleteItemById,
+  openEditingItemTitleByIdFromCategoryId,
+  saveEditingItemTitleByIdFromCategoryId,
+  cancelEditingItemTitleByIdFromCategoryId,
+  deleteItemByIdFromCategoryId,
 }

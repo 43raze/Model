@@ -2,12 +2,12 @@ import {
   handleContentLoaded,
   handleAddCategory,
   handleAddItem,
-  handleOpenEditCategory,
-  handleSaveEditCategory,
+  handleOpenCategoryForEditing,
+  handleSaveCategory,
   handleCancelEditCategory,
   handleDeleteCategory,
-  handleOpenEditItem,
-  handleSaveEditItem,
+  handleOpenItemForEditing,
+  handleSaveItem,
   handleCancelEditItem,
   handleDeleteItem,
 } from '../controller.js'
@@ -43,13 +43,13 @@ function onSubmitFormAddCategory(e) {
 
 function onClickButtonEditCategory(e) {
   // console.log('onClickButtonEditCategory')
-  handleOpenEditCategory(getCategoryIdFromEvent(e))
+  handleOpenCategoryForEditing(getCategoryIdFromEvent(e))
 }
 
 function onSubmitFormEditCategory(e) {
   // console.log('->>> onSubmitFormEditCategory', Date.now())
   e.preventDefault()
-  handleSaveEditCategory(
+  handleSaveCategory(
     getCategoryIdFromEvent(e),
     getInputTitleValueFromEvent(e),
   )
@@ -72,12 +72,12 @@ function onSubmitFormAddItem(e) {
 }
 
 function onClickButtonEditItem(e) {
-  handleOpenEditItem(getCategoryIdFromEvent(e), getItemIdFromEvent(e))
+  handleOpenItemForEditing(getCategoryIdFromEvent(e), getItemIdFromEvent(e))
 }
 
 function onSubmitFormEditItem(e) {
   e.preventDefault()
-  handleSaveEditItem(
+  handleSaveItem(
     getCategoryIdFromEvent(e),
     getItemIdFromEvent(e),
     getInputTitleValueFromEvent(e),

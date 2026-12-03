@@ -6,12 +6,12 @@ import {
   saveEditingCategoryTitleById,
   cancelEditingCategoryTitleById,
   deleteCategoryById,
-  getItemById,
+  getItemByIdFromCategoryId,
   addItemToCategory,
-  openEditingItemTitleById,
-  saveEditingItemTitleById,
-  cancelEditingItemTitleById,
-  deleteItemById,
+  openEditingItemTitleByIdFromCategoryId,
+  saveEditingItemTitleByIdFromCategoryId,
+  cancelEditingItemTitleByIdFromCategoryId,
+  deleteItemByIdFromCategoryId,
 } from './model.js'
 import {
   renderCategories,
@@ -45,7 +45,7 @@ function handleAddItem(categoryId, title) {
   renderCategories(getAllCategories())
 }
 
-function handleOpenEditCategory(categoryId) {
+function handleOpenCategoryForEditing(categoryId) {
   openEditingCategoryTitleById(categoryId)
 
   const category = getCategoryById(categoryId)
@@ -54,7 +54,7 @@ function handleOpenEditCategory(categoryId) {
   renderFormEditCategory(category)
 }
 
-function handleSaveEditCategory(categoryId, title) {
+function handleSaveCategory(categoryId, title) {
   saveEditingCategoryTitleById(categoryId, title)
 
   const category = getCategoryById(categoryId)
@@ -74,19 +74,19 @@ function handleDeleteCategory(categoryId) {
   renderCategories(getAllCategories())
 }
 
-function handleOpenEditItem(categoryId, itemId) {
-  openEditingItemTitleById(categoryId, itemId)
+function handleOpenItemForEditing(categoryId, itemId) {
+  openEditingItemTitleByIdFromCategoryId(categoryId, itemId)
 
-  const item = getItemById(categoryId, itemId)
+  const item = getItemByIdFromCategoryId(categoryId, itemId)
   if (!item) return
 
   renderFormEditItem(categoryId, item)
 }
 
-function handleSaveEditItem(categoryId, itemId, title) {
-  saveEditingItemTitleById(categoryId, itemId, title)
+function handleSaveItem(categoryId, itemId, title) {
+  saveEditingItemTitleByIdFromCategoryId(categoryId, itemId, title)
 
-  const item = getItemById(categoryId, itemId)
+  const item = getItemByIdFromCategoryId(categoryId, itemId)
   if (!item) return
   if (item.error)
     return renderFormEditItemError(categoryId, itemId, item.error)
@@ -95,12 +95,12 @@ function handleSaveEditItem(categoryId, itemId, title) {
 }
 
 function handleCancelEditItem(categoryId, itemId) {
-  cancelEditingItemTitleById(categoryId, itemId)
+  cancelEditingItemTitleByIdFromCategoryId(categoryId, itemId)
   renderCategories(getAllCategories())
 }
 
 function handleDeleteItem(categoryId, itemId) {
-  deleteItemById(categoryId, itemId)
+  deleteItemByIdFromCategoryId(categoryId, itemId)
   renderCategories(getAllCategories())
 }
 
@@ -108,12 +108,12 @@ export {
   handleContentLoaded,
   handleAddCategory,
   handleAddItem,
-  handleOpenEditCategory,
-  handleSaveEditCategory,
+  handleOpenCategoryForEditing,
+  handleSaveCategory,
   handleCancelEditCategory,
   handleDeleteCategory,
-  handleOpenEditItem,
-  handleSaveEditItem,
+  handleOpenItemForEditing,
+  handleSaveItem,
   handleCancelEditItem,
   handleDeleteItem,
 }
