@@ -4,6 +4,7 @@ const TITLE_MIN_LENGTH = 3
 const TITLE_MAX_LENGTH = 20
 const ERROR_TITLE_LENGTH = `Название должно быть от ${TITLE_MIN_LENGTH} до ${TITLE_MAX_LENGTH} символов`
 const ERROR_CATEGORY_NOT_FOUND = 'Категория не найдена'
+const ERROR_ITEM_NOT_FOUND = 'Товар не найден'
 
 const generateRandomId = () => Math.trunc(Math.random() * 0xffffffff)
 
@@ -101,10 +102,11 @@ function openEditingCategoryTitleById(categoryId) {
   category.error = ''
 }
 
-// Сохраняет название; при ошибке форма остаётся открытой, текст ошибки в category.error
+// Сохраняет название; при ошибке форма остаётся открытой, текст ошибки в category.error.
+// Возвращает текст ошибки или '', если сохранено
 function saveEditingCategoryTitleById(categoryId, categoryTitle) {
   const category = findCategoryById(categoryId)
-  if (!category) return
+  if (!category) return ERROR_CATEGORY_NOT_FOUND
 
   const validTitle = getValidTitle(categoryTitle)
   if (!validTitle) {
@@ -115,6 +117,8 @@ function saveEditingCategoryTitleById(categoryId, categoryTitle) {
     category.error = ''
     category.isEditing = false
   }
+
+  return category.error
 }
 
 // Выключает режим редактирования категории без сохранения
@@ -190,10 +194,11 @@ function openEditingItemTitleByIdFromCategoryId(categoryId, itemId) {
   item.error = ''
 }
 
-// Сохраняет название; при ошибке форма остаётся открытой, текст ошибки в item.error
+// Сохраняет название; при ошибке форма остаётся открытой, текст ошибки в item.error.
+// Возвращает текст ошибки или '', если сохранено
 function saveEditingItemTitleByIdFromCategoryId(categoryId, itemId, itemTitle) {
   const item = findItemByIdFromCategoryId(categoryId, itemId)
-  if (!item) return
+  if (!item) return ERROR_ITEM_NOT_FOUND
 
   const validTitle = getValidTitle(itemTitle)
   if (!validTitle) {
@@ -204,6 +209,8 @@ function saveEditingItemTitleByIdFromCategoryId(categoryId, itemId, itemTitle) {
     item.error = ''
     item.isEditing = false
   }
+
+  return item.error
 }
 
 // Выключает режим редактирования товара без сохранения

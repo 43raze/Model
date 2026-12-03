@@ -47,19 +47,12 @@ function handleAddItem(categoryId, title) {
 
 function handleOpenCategoryForEditing(categoryId) {
   openEditingCategoryTitleById(categoryId)
-
-  const category = getCategoryById(categoryId)
-  if (!category) return
-
-  renderFormEditCategory(category)
+  renderFormEditCategory(getCategoryById(categoryId))
 }
 
 function handleSaveCategory(categoryId, title) {
-  saveEditingCategoryTitleById(categoryId, title)
-
-  const category = getCategoryById(categoryId)
-  if (!category) return
-  if (category.error) return renderFormEditCategoryError(categoryId, category.error)
+  const error = saveEditingCategoryTitleById(categoryId, title)
+  if (error) return renderFormEditCategoryError(categoryId, error)
 
   renderCategories(getAllCategories())
 }
@@ -76,20 +69,12 @@ function handleDeleteCategory(categoryId) {
 
 function handleOpenItemForEditing(categoryId, itemId) {
   openEditingItemTitleByIdFromCategoryId(categoryId, itemId)
-
-  const item = getItemByIdFromCategoryId(categoryId, itemId)
-  if (!item) return
-
-  renderFormEditItem(categoryId, item)
+  renderFormEditItem(categoryId, getItemByIdFromCategoryId(categoryId, itemId))
 }
 
 function handleSaveItem(categoryId, itemId, title) {
-  saveEditingItemTitleByIdFromCategoryId(categoryId, itemId, title)
-
-  const item = getItemByIdFromCategoryId(categoryId, itemId)
-  if (!item) return
-  if (item.error)
-    return renderFormEditItemError(categoryId, itemId, item.error)
+  const error = saveEditingItemTitleByIdFromCategoryId(categoryId, itemId, title)
+  if (error) return renderFormEditItemError(categoryId, itemId, error)
 
   renderCategories(getAllCategories())
 }

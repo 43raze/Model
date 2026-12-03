@@ -21,6 +21,8 @@ function renderCategories(categories) {
 }
 
 function renderFormError(elForm, text) {
+  if (!elForm) return
+
   elForm.querySelector('.form-error').textContent = text
 }
 
@@ -45,6 +47,8 @@ function renderFormAddItemError(categoryId, text) {
 }
 
 function renderFormEditCategory(category) {
+  if (!category) return
+
   const elCategory = getElCategoryById(category.id)
   const elHeader = elCategory.querySelector('.category__header')
 
@@ -64,6 +68,8 @@ function renderFormEditCategoryError(categoryId, text) {
 }
 
 function renderFormEditItem(categoryId, item) {
+  if (!item) return
+
   const elItem = getElItemById(categoryId, item.id)
 
   const elForm = generateFormEditItem()
